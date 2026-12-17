@@ -1,0 +1,22 @@
+- name: Loop practice
+  hosts: local
+  gather_facts: false
+  vars:
+
+    apps:
+      - app_name: Mamba
+        vip: 8.8.8.8
+        port: 24
+
+      - app_name: AI
+        vip: 3.3.3.3
+        port: 3
+
+  tasks:
+    - name: Show each app
+      ansible.builtin.debug:
+        msg:
+          - "App is {{ item.app_name }}"
+          - "VIP is {{ item.vip }}"
+          - "Port is {{ item.port }}"
+      loop: "{{ apps }}"

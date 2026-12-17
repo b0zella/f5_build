@@ -1,0 +1,9 @@
+- name: Render practice
+  hosts: local
+  gather_facts: false
+
+  tasks:
+    - name: Write the AS3 file from the template
+      ansible.builtin.template:
+        src: as3.json.j2
+        dest: as3.json

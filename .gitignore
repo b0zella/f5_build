@@ -1,0 +1,4 @@
+.venv/
+as3.json
+*.retry
+.vault_pass
