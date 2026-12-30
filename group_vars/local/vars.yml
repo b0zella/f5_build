@@ -1,3 +1,6 @@
+as3_deploy: false
+bigip_host: 192.0.2.10
+
 apps:
   - app_name: Mamba
     vip: 10.1.10.100

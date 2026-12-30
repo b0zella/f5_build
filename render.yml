@@ -7,3 +7,15 @@
       ansible.builtin.template:
         src: as3.json.j2
         dest: as3.json
+    
+    - name: Send the declaration to the BIG-IP
+      ansible.builtin.uri:
+        url: "https://{{ bigip_host }}/mgmt/shared/appsvcs/declare"
+        method: POST
+        user: "{{ bigip_user }}"
+        password: "{{ bigip_password }}"
+        force_basic_auth: true
+        validate_certs: false
+        body_format: json
+        body: "{{ lookup('file', 'as3.json') }}"
+      when: as3_deploy | bool
